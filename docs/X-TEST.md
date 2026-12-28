@@ -36,11 +36,11 @@ For a manual check, open the hybrid MP4 in PlayFrame 5 with the matching runtime
 [X’s video guide](https://help.x.com/en/using-x/x-videos) covers video attachments. A native upload and a link to a hosted player test different experiences. Record the X client, date and result for each.
 
 1. **Attachment.** In an authorized test post, try attaching the hybrid file. Check whether the composer accepts it. If an upload succeeds, record what controls the composer offers. Test the published post separately.
-2. **Hosted player.** Prepare a public HTTPS URL that visitors and preview services can open without signing in. The default build requests an image card. To prepare an experimental Player Card, use the command below with your actual Pages address and X handle. The command only generates files on disk.
+2. **Hosted player.** Share one game page per post, such as [Flux](https://bvuotto.github.io/playframe/flux/), [Lumen](https://bvuotto.github.io/playframe/lumen/) or [Orbit](https://bvuotto.github.io/playframe/orbit/). Leave out media attachments for this test. The Pages workflow uses the command below to create experimental Player Cards without account attribution. Running it locally only writes files to disk.
 3. **Success criterion.** Count the game as playable inside X only if a tap or keystroke changes the game state within the published post. Opening a tab or an in-app browser is a link-out. Verify the result in each target client after obtaining authorization to publish.
 
 ```sh
-npm run build:site -- https://bvuotto.github.io/playframe/ "@yourhandle"
+npm run build:site -- https://bvuotto.github.io/playframe/ --player-card
 ```
 
-The Pages address above is an example deployment target. Check that `dist/site/lumen/index.html` points to the HTTPS URL for `lumen/embed/` and declares a 540 × 960 player. The presence of those tags cannot establish whether X will show an interactive player. Include a direct link to the hosted reel so people can still play if their client displays an image or a link.
+Check that `dist/site/lumen/index.html` points to the HTTPS URL for `lumen/embed/` and declares a 540 × 960 player. The presence of those tags cannot establish whether X will show an interactive player. People can still open the game page directly if their client displays an image or a link.

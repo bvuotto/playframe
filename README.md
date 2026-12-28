@@ -6,6 +6,8 @@ In **Lumen**, a jellyfish is about to drift into a coral reef. Tap the video and
 
 PlayFrame is an experimental web player and toolkit for making short, playable videos. It includes the **PVID 3** file format, a **Godot exporter**, a **shared runtime** and an **embed builder** for vertical reels.
 
+**[Open the web player](https://bvuotto.github.io/playframe/)** · [Play Lumen](https://bvuotto.github.io/playframe/lumen/) · [Play Flux](https://bvuotto.github.io/playframe/flux/) · [Play Orbit](https://bvuotto.github.io/playframe/orbit/)
+
 <p align="center">
   <img src="site/lumen/poster.jpg" alt="Lumen, a jellyfish swimming through coral" width="27%">
   <img src="site/flux/poster.jpg" alt="Flux, a falling-block puzzle" width="27%">
@@ -80,7 +82,7 @@ The [Pages workflow](.github/workflows/pages.yml) runs manually from the default
 
 A hybrid MP4 is a byte-for-byte copy of a playable PVID. Renaming an ordinary MP4 cannot add a game. In our [local media test](docs/X-TEST.md), FFmpeg preserved the video and audio streams during a remux but dropped the game block. See the [test report](docs/hybrid-test.json) for the file-by-file results.
 
-Gameplay inside an X post remains unverified. The composer returned HTTP 403 before upload. Use a link to a hosted reel for browser play. The builder can generate experimental Player Card tags, but the receiving platform decides how to display them.
+To test a Player Card, paste one of the three game links above into an X post. The game page supplies the poster and links to the 9:16 player. The Pages workflow requests Player Cards without attributing them to an X account. X decides how the card opens. Gameplay inside an X post remains unverified.
 
 ## Build and test
 
@@ -94,7 +96,7 @@ npm run build
 
 | Command | Result |
 | --- | --- |
-| `npm run build:site -- https://bvuotto.github.io/playframe/` | Creates a static catalog under `dist/site/` with absolute share URLs. |
+| `npm run build:site -- https://bvuotto.github.io/playframe/ --player-card` | Creates the Pages catalog under `dist/site/` and checks all three X Player Cards. |
 | `npm run build:offline` | Creates `dist/PlayFrame_5.html` with all three games and one copy of each engine. |
 | `npm run build:godot` | Assembles the editor plugin and SDK in `dist/Demo_Lumen/`. |
 | `node cli.cjs inspect site/lumen/embed/game.pvid` | Prints the manifest. |

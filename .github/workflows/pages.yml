@@ -42,7 +42,7 @@ jobs:
       - name: Build the site for the configured domain
         env:
           BASE: ${{ steps.pages.outputs.base_url }}
-        run: npm run build:site -- "${BASE%/}/"
+        run: npm run build:site -- "${BASE%/}/" --player-card
       - uses: actions/upload-pages-artifact@v4
         with:
           path: dist/site

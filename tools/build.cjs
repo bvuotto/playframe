@@ -57,7 +57,7 @@ function assembleGodot(stage) {
 function main() {
   const [mode, base = '--relative', profile] = process.argv.slice(2);
   if (!['all', 'site', 'offline', 'godot'].includes(mode)) {
-    throw Error('node tools/build.cjs all|site|offline|godot [HTTPS_URL] [@handle]');
+    throw Error('node tools/build.cjs all|site|offline|godot [HTTPS_URL] [--player-card | @handle]');
   }
   fs.mkdirSync(dist, { recursive: true });
   const tmp = fs.mkdtempSync(path.join(dist, '.build-'));
@@ -70,6 +70,26 @@ function main() {
       if (mode === 'all' || mode === 'site') {
         const target = path.join(output, 'site');
         catalog(base, target, packages, profile);
+        if (profile) {
+          const assert = require('node:assert/strict');
+          for (const name of demos) {
+            const folder = path.join(target, name);
+            const href = new URL(name + '/', base.replace(/\/?$/, '/')).href;
+            const html = read(path.join(folder, 'index.html')).toString();
+            for (const [key, value] of Object.entries({
+              card: 'player', player: href + 'embed/', image: href + 'poster.jpg',
+              'player:width': '540', 'player:height': '960'
+            })) {
+              assert(html.includes(`name="twitter:${key}" content="${value}"`), name + ' missing card field ' + key);
+            }
+            if (profile === '--player-card') assert(!/name="twitter:(site|creator)"/.test(html));
+            else assert(html.includes(`name="twitter:site" content="${profile}"`));
+            for (const file of ['poster.jpg', 'embed/index.html', 'video.mp4', 'embed/game.pvid']) {
+              assert(fs.statSync(path.join(folder, file)).size > 0);
+            }
+            console.log('Verified Player Card', href);
+          }
+        }
         fs.writeFileSync(path.join(target, '.nojekyll'), '');
       }
       if (mode === 'all' || mode === 'offline') {

@@ -46,15 +46,15 @@ Enter the game page URL, such as `https://example.com/games/demo/`, in the addre
 
 ## Prepare a shareable link
 
-Build the site with its final HTTPS URL, including the trailing slash. To request an experimental Player Card on X, pass an X handle as the last argument. The command only writes local files.
+Build the site with its final HTTPS URL, including the trailing slash. Pass `--player-card` to request an experimental X Player Card without linking an account. To include an attribution, replace that flag with your own quoted X handle. The command only writes local files.
 
 ```sh
-node embed.cjs demo.pvid https://example.com/games/demo/ published-site "@yourhandle"
+node embed.cjs demo.pvid https://example.com/games/demo/ published-site --player-card
 ```
 
 Upload the contents of `published-site/` to the specified address. Preserve the directory structure and share the game page URL. Public sharing requires that visitors and preview services can open the files without signing in.
 
-- **X** uses the optional Player Card metadata to identify the 9:16 player. Omit the handle to request an image card. The client decides how to display the link. See the [X test notes](https://github.com/bvuotto/playframe/blob/main/docs/X-TEST.md) for the verification procedure and limitations.
+- **X** uses the optional Player Card metadata to identify the 9:16 player. Omit the final option to request an image card. The client decides how to display the link. See the [X test notes](https://github.com/bvuotto/playframe/blob/main/docs/X-TEST.md) for the verification procedure and limitations.
 - **Video platforms** can use `video.mp4` as an ordinary video. Include the link to the game wherever the platform permits it. The interaction runs in PlayFrame.
 - **oEmbed** consumers can discover `oembed.json`, a static `rich` descriptor with the same 9:16 iframe. The consumer must accept the provider and allow the iframe.
 

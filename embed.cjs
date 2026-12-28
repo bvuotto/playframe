@@ -31,9 +31,12 @@ hr{margin:0;border:none;border-top:1px solid var(--border)}#notice{font-size:14p
 @media(max-width:425px){main.docs{padding:0 15px 28px}header .btn{font-size:13px}}
 `;
 function embed(file,root,dest,handle,opts={}){
- if(!file||!root||!dest)throw Error('node embed.cjs Game.pvid https://example.com/game/ new_folder ["@handle"]');
+ if(!file||!root||!dest)throw Error('node embed.cjs Game.pvid https://example.com/game/ new_folder [--player-card | "@handle"]');
  const base=baseURL(root),relative=base==='./';
- if(handle&&(!/^@[A-Za-z0-9_]{1,15}$/.test(handle)||relative))throw Error('The X card requires a public HTTPS URL and an account name in the form @handle.');
+ const playerCard=Boolean(handle);
+ if(handle==='--player-card')handle=undefined;
+ if(playerCard&&relative)throw Error('The X Player Card requires a public HTTPS URL.');
+ if(handle&&!/^@[A-Za-z0-9_]{1,15}$/.test(handle))throw Error('Use --player-card or an X account in the form @handle.');
  const h=escapeHTML,b=h(base),src=path.resolve(file),output=path.resolve(dest);
  if(fs.statSync(src).size>PVID.MAX)throw Error('This package exceeds the player’s size limit.');
  const bytes=fs.readFileSync(src),pkg=PVID.parse(bytes),{manifest:m,video}=pkg,lite=PVID.lite(pkg);
@@ -51,12 +54,13 @@ function embed(file,root,dest,handle,opts={}){
 <meta property="og:image:alt" content="Gameplay from ${title}">
 ${relative?'':'<link rel="canonical" href="'+b+'"><meta property="og:url" content="'+b+'">'}
 <link rel="alternate" type="application/json+oembed" href="${b}oembed.json" title="${title} · PlayFrame">
-<meta name="twitter:card" content="${handle?'player':'summary_large_image'}">
+<meta name="twitter:card" content="${playerCard?'player':'summary_large_image'}">
 <meta name="twitter:title" content="${title} · PlayFrame">
 <meta name="twitter:description" content="${desc}">
 <meta name="twitter:image" content="${b}poster.jpg">
-${handle?`<meta name="twitter:site" content="${handle}">
-<meta name="twitter:player" content="${b}embed/">
+<meta name="twitter:image:alt" content="Gameplay from ${title}">
+${handle?`<meta name="twitter:site" content="${handle}">`:''}
+${playerCard?`<meta name="twitter:player" content="${b}embed/">
 <meta name="twitter:player:width" content="540">
 <meta name="twitter:player:height" content="960">`:''}`;
  const attrs='width="540" height="960" allow="autoplay; fullscreen" allowfullscreen';
@@ -68,7 +72,7 @@ ${handle?`<meta name="twitter:site" content="${handle}">
  ['BBCode',`[url=${base}]Play ${label}[/url]`,'Paste this into a forum that supports BBCode. The link opens the game.'],
  ['Markdown',`[Play ${label}](${base})`,'Use this in a Markdown post or forum. The link opens the playable reel.'],
  ['oEmbed',base+'oembed.json','The reel page links to this JSON descriptor for services that support oEmbed.'],
- ['Social',`Can you beat my score in ${label}?\n${base}`,handle?'The experimental X Player Card is configured. Share the reel page and include a direct link to play.':'Share the reel page. On video-only platforms, upload the MP4 and add a link to play wherever links are allowed.']
+ ['Social',`Can you beat my score in ${label}?\n${base}`,playerCard?'The experimental X Player Card is configured. Share the reel page and include a direct link to play.':'Share the reel page. On video-only platforms, upload the MP4 and add a link to play wherever links are allowed.']
  ];
  const json={version:'1.0',type:'rich',title:m.title,provider_name:'PlayFrame',html:frame,width:540,height:960,thumbnail_url:base+'poster.jpg',thumbnail_width:540,thumbnail_height:960};
  const assets=path.join(output,'embed');
