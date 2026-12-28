@@ -5,7 +5,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { setTimeout: delay } = require('node:timers/promises');
 
-async function checkCards(base, directory, profile) {
+async function checkCards(base, directory, profile, fluxSite) {
   const root = new URL(base.replace(/\/?$/, '/'));
   assert.equal(root.protocol, 'https:');
   const request = url => fetch(url, {
@@ -45,11 +45,16 @@ async function checkCards(base, directory, profile) {
   for (const name of ['flux', 'orbit', 'lumen']) {
     const game = name + '/';
     const href = new URL(game, root).href;
-    for (const [route, card, w, h, image] of [
+    const variants = [
       ['', 'player', 540, 960, 'poster.jpg'],
       ['x/', 'player', 480, 480, 'square.jpg'],
       ['link/', 'summary', 0, 0, 'square.jpg']
-    ]) {
+    ];
+    const pages = variants.map(row => [...row, profile]);
+    if (name === 'flux' && fluxSite) {
+      for (const [route, ...fields] of variants) pages.push(['profile/' + route, ...fields, fluxSite]);
+    }
+    for (const [route, card, w, h, image, site] of pages) {
       const html = (await read(game + route)).toString();
       const tag = (key, value) => assert(html.includes('name="twitter:' + key + '" content="' + value + '"'), game + route + key);
       tag('card', card);
@@ -62,8 +67,12 @@ async function checkCards(base, directory, profile) {
         tag('player:width', w);
         tag('player:height', h);
       } else assert(!html.includes('name="twitter:player'));
-      if (profile === '--player-card') assert(!/name="twitter:(site|creator)"/.test(html));
-      else if (profile) tag('site', profile);
+      if (site === '--player-card') assert(!/name="twitter:(site|creator)"/.test(html));
+      else if (site) {
+        tag('site', site);
+        assert.equal((html.match(/name="twitter:site"/g) || []).length, 1);
+      }
+      if (route.startsWith('profile/')) console.log('Verified publisher attribution for', href + route);
     }
     for (const file of ['poster.jpg', 'square.jpg']) {
       const jpeg = await read(game + file, 'image/jpeg');
@@ -79,5 +88,5 @@ async function checkCards(base, directory, profile) {
 
 module.exports = checkCards;
 if (require.main === module) {
-  checkCards(process.argv[2], null, '--player-card').catch(e => {console.error(e);process.exitCode=1});
+  checkCards(process.argv[2], null, '--player-card', process.env.FLUX_X_SITE?.trim()).catch(e => {console.error(e);process.exitCode=1});
 }

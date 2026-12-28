@@ -69,8 +69,11 @@ async function main() {
       const packages = preparePackages(path.join(tmp, 'packages'));
       if (mode === 'all' || mode === 'site') {
         const target = path.join(output, 'site');
-        catalog(base, target, packages, profile);
-        if (profile) await require('./check-cards.cjs')(base, target, profile);
+        const fluxSite = process.env.FLUX_X_SITE?.trim();
+        const comparisons = new Map();
+        if (fluxSite) comparisons.set('flux', fluxSite);
+        catalog(base, target, packages, profile, comparisons);
+        if (profile) await require('./check-cards.cjs')(base, target, profile, fluxSite);
         fs.writeFileSync(path.join(target, '.nojekyll'), '');
       }
       if (mode === 'all' || mode === 'offline') {

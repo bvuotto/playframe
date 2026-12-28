@@ -36,21 +36,24 @@ function embed(file,root,dest,handle,opts={}){
  const playerCard=Boolean(handle);
  if(handle==='--player-card')handle=undefined;
  if(playerCard&&relative)throw Error('The X Player Card requires a public HTTPS URL.');
- if(handle&&!/^@[A-Za-z0-9_]{1,15}$/.test(handle))throw Error('Use --player-card or an X account in the form @handle.');
+ const sitePattern=/^@[A-Za-z0-9_]{1,15}$/;
+ if(handle&&!sitePattern.test(handle))throw Error('Use --player-card or an X account in the form @handle.');
+ if(opts.comparisonSite&&(!playerCard||handle||!sitePattern.test(opts.comparisonSite)))throw Error('A comparison requires --player-card and a valid X account in the form @handle.');
  const h=escapeHTML,b=h(base),src=path.resolve(file),output=path.resolve(dest);
  if(fs.statSync(src).size>PVID.MAX)throw Error('This package exceeds the player’s size limit.');
  const bytes=fs.readFileSync(src),pkg=PVID.parse(bytes),{manifest:m,video}=pkg,lite=PVID.lite(pkg);
  const title=h(m.title),desc=m.sync===false?'Watch the reel and start a new game.':'Watch the reel and take control whenever you like.';
  const label=m.title.replace(/[\[\]()*_`<>\r\n]/g,' ').trim()||'PlayFrame';
  const meta=`<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0c0b17">`;
- function shareMeta(route){
-  const square=route!=='',url=b+route;
+ function shareMeta(route,group){
+  const square=route!=='',url=b+group+route;
+  const site=group?opts.comparisonSite:handle;
   const thumbnail=b+(square?'square.jpg':'poster.jpg');
   const card=route==='link/'?'summary':playerCard?'player':'summary_large_image';
   return `<title>${title} · PlayFrame</title>
 <meta name="description" content="${desc}">
 <meta name="twitter:card" content="${card}">
-${handle?`<meta name="twitter:site" content="${handle}">`:''}
+${site?`<meta name="twitter:site" content="${site}">`:''}
 <meta name="twitter:title" content="${title} · PlayFrame">
 <meta name="twitter:description" content="${desc}">
 <meta name="twitter:image" content="${thumbnail}">
@@ -102,10 +105,11 @@ ${square?'':`<link rel="alternate" type="application/json+oembed" href="${b}oemb
  out('embed/index.html',app);
  out('oembed.json',JSON.stringify(json,null,2));
  out('snippets.txt',samples.map(([tab,code,detail])=>tab+'\n'+detail+'\n\n'+code).join('\n\n────────────\n\n')+'\n');
- function sharePage(route){
-  if(route)fs.mkdirSync(path.join(output,route));
-  const prefix=route?'../':'./';
-  out(route+'index.html',`<!doctype html><html lang="en"><head>${meta}\n${shareMeta(route)}
+ function sharePage(route,group=''){
+  const folder=group+route;
+  if(folder)fs.mkdirSync(path.join(output,folder),{recursive:true});
+  const prefix=folder?'../'.repeat(folder.split('/').length-1):'./';
+  out(folder+'index.html',`<!doctype html><html lang="en"><head>${meta}\n${shareMeta(route,group)}
 <style>
 html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#0c0b17}
 body{display:grid;place-items:center}
@@ -125,6 +129,9 @@ iframe{display:block;width:min(100vw,56.25vh);width:min(100vw,56.25dvh);height:a
   if(square.error||square.status!==0)throw Error('FFmpeg could not generate the card thumbnail. '+(square.error?.message||square.stderr));
   sharePage('x/');
   sharePage('link/');
+  if(opts.comparisonSite){
+   for(const route of ['', 'x/', 'link/'])sharePage(route,'profile/');
+  }
  }
  out('integrate.html',`<!doctype html><html lang="en"><head>${meta}<title>Embed ${title} · PlayFrame</title><style>${css}</style></head><body>
 <header>${brand}<a class="btn" href="./">Back to game</a></header>

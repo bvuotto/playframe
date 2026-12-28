@@ -1,7 +1,7 @@
 // Optional gallery with one URL and a dedicated embed for each original package.
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),build=require('./build.cjs'),embed=require('./embed.cjs');
-function catalog(base,dir,files,profile){
+function catalog(base,dir,files,profile,comparisons=new Map()){
  if(!base||!dir||!files.length)throw Error('node catalog.cjs --relative new-folder game.pvid [game2.pvid ...]');
  if(base!=='--relative'&&!base.endsWith('/'))base+='/';
  const slugs=new Set(),dest=path.resolve(dir);
@@ -13,7 +13,7 @@ function catalog(base,dir,files,profile){
   if(slugs.has(slug))throw Error('Two games have the same URL slug. Give each game a unique title.');
   slugs.add(slug);
   const folder=path.join(dest,slug);
-  embed(file,base==='--relative'?base:base+slug+'/',folder,profile,{runtimeBase:'../../runtimes/',runtimeOut:path.join(dest,'runtimes')});
+  embed(file,base==='--relative'?base:base+slug+'/',folder,profile,{runtimeBase:'../../runtimes/',runtimeOut:path.join(dest,'runtimes'),comparisonSite:comparisons.get(slug)});
   refs.push(' data-src="./'+slug+'/embed/game.pvid" data-preview="./'+slug+'/video.mp4" data-integrate="./'+slug+'/integrate.html"'+(cart.files['lite.js']?' data-lite="./'+slug+'/embed/lite.bin"':''))
  }
  let i=0;

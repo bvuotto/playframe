@@ -58,3 +58,15 @@ Test one link at a time in separate drafts, without attachments. The Pages build
 A working image card helps isolate Player Card issues. A blank draft alone cannot identify the cause or establish what X will display after publishing. The post-deploy check requests the static HTML, JPEGs and embeds using a simulated crawler user agent. It cannot verify actual access from X, its cache or in-feed playback.
 
 The [archived Player Card documentation](https://web.archive.org/web/20260204163853/https://developer.x.com/en/docs/x-for-websites/cards/overview/player-card) listed an account attribution requirement and limited Player Cards to linear media. These experimental builds omit account attribution. Use the image link to share browser gameplay without relying on in-feed game support.
+
+### Compare publisher attribution on Flux
+
+The manual Pages workflow accepts an optional `flux_x_site` input. Enter your public X handle, including the @, to add a second set of Flux links. For a local build, set the `FLUX_X_SITE` environment variable when running the `--player-card` command above. No credentials or X posting permissions are involved.
+
+| Original | With a public `twitter:site` tag |
+| --- | --- |
+| `flux/` | `flux/profile/` |
+| `flux/x/` | `flux/profile/x/` |
+| `flux/link/` | `flux/profile/link/` |
+
+Each pair shares the same player, preview image and dimensions. The comparison page has its own URL and may be cached independently. Repeat the input on future deployments to keep these additional links online. Leaving the input empty publishes only the original pages.
