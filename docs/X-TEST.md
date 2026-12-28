@@ -44,3 +44,17 @@ npm run build:site -- https://bvuotto.github.io/playframe/ --player-card
 ```
 
 Check that `dist/site/lumen/index.html` points to the HTTPS URL for `lumen/embed/` and declares a 540 × 960 player. The presence of those tags cannot establish whether X will show an interactive player. People can still open the game page directly if their client displays an image or a link.
+
+## Troubleshoot a missing preview
+
+Test one link at a time in separate drafts, without attachments. The Pages build creates three share pages for each demo, each with its own canonical URL. All three open the same 9:16 reel.
+
+| Flux link | Requested preview |
+| --- | --- |
+| [Image](https://bvuotto.github.io/playframe/flux/link/) | Summary card with a square image. This is the fallback for sharing a browser game. |
+| [Square player](https://bvuotto.github.io/playframe/flux/x/) | Experimental 480 × 480 player using that same image. |
+| [Vertical player](https://bvuotto.github.io/playframe/flux/) | Original 540 × 960 player and vertical image. |
+
+A working image card helps isolate Player Card issues. A blank draft alone cannot identify the cause or establish what X will display after publishing. The post-deploy check requests the static HTML, JPEGs and embeds using a simulated crawler user agent. It cannot verify actual access from X, its cache or in-feed playback.
+
+The [archived Player Card documentation](https://web.archive.org/web/20260204163853/https://developer.x.com/en/docs/x-for-websites/cards/overview/player-card) listed an account attribution requirement and limited Player Cards to linear media. These experimental builds omit account attribution. Use the image link to share browser gameplay without relying on in-feed game support.

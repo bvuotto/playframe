@@ -43,26 +43,32 @@ function embed(file,root,dest,handle,opts={}){
  const title=h(m.title),desc=m.sync===false?'Watch the reel and start a new game.':'Watch the reel and take control whenever you like.';
  const label=m.title.replace(/[\[\]()*_`<>\r\n]/g,' ').trim()||'PlayFrame';
  const meta=`<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0c0b17">`;
- const shareMeta=`<title>${title} · PlayFrame</title>
+ function shareMeta(route){
+  const square=route!=='',url=b+route;
+  const thumbnail=b+(square?'square.jpg':'poster.jpg');
+  const card=route==='link/'?'summary':playerCard?'player':'summary_large_image';
+  return `<title>${title} · PlayFrame</title>
 <meta name="description" content="${desc}">
+<meta name="twitter:card" content="${card}">
+${handle?`<meta name="twitter:site" content="${handle}">`:''}
+<meta name="twitter:title" content="${title} · PlayFrame">
+<meta name="twitter:description" content="${desc}">
+<meta name="twitter:image" content="${thumbnail}">
+<meta name="twitter:image:alt" content="Gameplay from ${title}">
+${card==='player'?`<meta name="twitter:player" content="${b}embed/">
+<meta name="twitter:player:width" content="${square?480:540}">
+<meta name="twitter:player:height" content="${square?480:960}">`:''}
 <meta property="og:title" content="${title} · PlayFrame">
 <meta property="og:type" content="website">
 <meta property="og:description" content="${desc}">
-<meta property="og:image" content="${b}poster.jpg">
-<meta property="og:image:width" content="540">
-<meta property="og:image:height" content="960">
+<meta property="og:image" content="${thumbnail}">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="${square?720:540}">
+<meta property="og:image:height" content="${square?720:960}">
 <meta property="og:image:alt" content="Gameplay from ${title}">
-${relative?'':'<link rel="canonical" href="'+b+'"><meta property="og:url" content="'+b+'">'}
-<link rel="alternate" type="application/json+oembed" href="${b}oembed.json" title="${title} · PlayFrame">
-<meta name="twitter:card" content="${playerCard?'player':'summary_large_image'}">
-<meta name="twitter:title" content="${title} · PlayFrame">
-<meta name="twitter:description" content="${desc}">
-<meta name="twitter:image" content="${b}poster.jpg">
-<meta name="twitter:image:alt" content="Gameplay from ${title}">
-${handle?`<meta name="twitter:site" content="${handle}">`:''}
-${playerCard?`<meta name="twitter:player" content="${b}embed/">
-<meta name="twitter:player:width" content="540">
-<meta name="twitter:player:height" content="960">`:''}`;
+${relative?'':'<link rel="canonical" href="'+url+'"><meta property="og:url" content="'+url+'">'}
+${square?'':`<link rel="alternate" type="application/json+oembed" href="${b}oembed.json" title="${title} · PlayFrame">`}`;
+ }
  const attrs='width="540" height="960" allow="autoplay; fullscreen" allowfullscreen';
  const frame=`<iframe src="${b}embed/" title="${title} · PlayFrame" loading="lazy" ${attrs} style="display:block;width:100%;max-width:540px;height:auto;aspect-ratio:9/16;border:0;margin:auto"></iframe>`;
  const samples=[
@@ -96,14 +102,30 @@ ${playerCard?`<meta name="twitter:player" content="${b}embed/">
  out('embed/index.html',app);
  out('oembed.json',JSON.stringify(json,null,2));
  out('snippets.txt',samples.map(([tab,code,detail])=>tab+'\n'+detail+'\n\n'+code).join('\n\n────────────\n\n')+'\n');
- out('index.html',`<!doctype html><html lang="en"><head>${meta}\n${shareMeta}
+ function sharePage(route){
+  if(route)fs.mkdirSync(path.join(output,route));
+  const prefix=route?'../':'./';
+  out(route+'index.html',`<!doctype html><html lang="en"><head>${meta}\n${shareMeta(route)}
 <style>
 html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#0c0b17}
 body{display:grid;place-items:center}
-iframe{display:block;width:min(100vw,56.25vh);width:min(100vw,56.25dvh);height:auto;aspect-ratio:9/16;border:0;background:url(./poster.jpg) center/contain no-repeat}
+iframe{display:block;width:min(100vw,56.25vh);width:min(100vw,56.25dvh);height:auto;aspect-ratio:9/16;border:0;background:url(${prefix}poster.jpg) center/contain no-repeat}
 </style></head><body>
-<iframe title="${title} · PlayFrame" src="./embed/" ${attrs}></iframe>
+<iframe title="${title} · PlayFrame" src="${prefix}embed/" ${attrs}></iframe>
 </body></html>`);
+ }
+ sharePage('');
+ if(playerCard){
+  // Keep one vertical game. Only the card viewport and thumbnail vary.
+  const square=spawnSync(process.env.PLAYFRAME_FFMPEG||'ffmpeg',[
+   '-loglevel','error','-i',path.join(output,'poster.jpg'),'-frames:v','1','-vf',
+   'split=2[bg][fg];[bg]scale=720:720:force_original_aspect_ratio=increase,crop=720:720,boxblur=24:2,eq=brightness=-0.17[base];[fg]scale=-2:720[front];[base][front]overlay=(W-w)/2:0,setsar=1',
+   '-q:v','2',path.join(output,'square.jpg')
+  ],{encoding:'utf8'});
+  if(square.error||square.status!==0)throw Error('FFmpeg could not generate the card thumbnail. '+(square.error?.message||square.stderr));
+  sharePage('x/');
+  sharePage('link/');
+ }
  out('integrate.html',`<!doctype html><html lang="en"><head>${meta}<title>Embed ${title} · PlayFrame</title><style>${css}</style></head><body>
 <header>${brand}<a class="btn" href="./">Back to game</a></header>
 <main class="docs">
