@@ -1,0 +1,13 @@
+# Generated packages and local application state
+/dist/
+node_modules/
+.godot/
+*.gd.uid
+*.import
+*.log
+*.tmp
+.env
+.env.*
+.DS_Store
+Thumbs.db
+/local-trial/

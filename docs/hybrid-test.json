@@ -1,0 +1,76 @@
+{
+  "scope": "Local test of the PlayFrame reader and FFmpeg. This test does not measure media processing or gameplay on X.",
+  "node": "v24.24.0",
+  "ffmpeg": "ffmpeg version 7.1.6-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "game": "Lumen",
+  "api": "godot-web/2",
+  "gameFiles": [
+    "game.pck.gz",
+    "loop.mp3",
+    "lite.js"
+  ],
+  "streamsUnchangedAfterRemux": true,
+  "streamsChangedAfterTranscode": true,
+  "results": [
+    {
+      "file": "game.pvid",
+      "bytes": 1226051,
+      "playFrameBytes": 233890,
+      "video": "h264",
+      "audio": "aac",
+      "resolution": "540x960",
+      "fps": "30/1",
+      "frames": 360,
+      "seconds": 12,
+      "gameDetected": true
+    },
+    {
+      "file": "PlayFrame_Hybrid.mp4",
+      "bytes": 1226051,
+      "playFrameBytes": 233890,
+      "video": "h264",
+      "audio": "aac",
+      "resolution": "540x960",
+      "fps": "30/1",
+      "frames": 360,
+      "seconds": 12,
+      "gameDetected": true
+    },
+    {
+      "file": "PlayFrame.vid",
+      "bytes": 1226051,
+      "playFrameBytes": 233890,
+      "video": "h264",
+      "audio": "aac",
+      "resolution": "540x960",
+      "fps": "30/1",
+      "frames": 360,
+      "seconds": 12,
+      "gameDetected": true
+    },
+    {
+      "file": "Remux.mp4",
+      "bytes": 992161,
+      "playFrameBytes": 0,
+      "video": "h264",
+      "audio": "aac",
+      "resolution": "540x960",
+      "fps": "30/1",
+      "frames": 360,
+      "seconds": 12,
+      "gameDetected": false
+    },
+    {
+      "file": "Transcoded.mp4",
+      "bytes": 945478,
+      "playFrameBytes": 0,
+      "video": "h264",
+      "audio": "aac",
+      "resolution": "540x960",
+      "fps": "30/1",
+      "frames": 360,
+      "seconds": 12.01,
+      "gameDetected": false
+    }
+  ]
+}

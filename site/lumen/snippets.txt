@@ -1,0 +1,47 @@
+Link
+This link opens just the vertical reel in a browser. Share it on sites that block iframes.
+
+./
+
+────────────
+
+HTML
+Paste the iframe into your website or blog. The reel fits the column and keeps its 9:16 aspect ratio.
+
+<iframe src="./embed/" title="Lumen · PlayFrame" loading="lazy" width="540" height="960" allow="autoplay; fullscreen" allowfullscreen style="display:block;width:100%;max-width:540px;height:auto;aspect-ratio:9/16;border:0;margin:auto"></iframe>
+
+────────────
+
+WordPress
+Paste the iframe into a Custom HTML block. If your site removes it, use the Link option.
+
+<iframe src="./embed/" title="Lumen · PlayFrame" loading="lazy" width="540" height="960" allow="autoplay; fullscreen" allowfullscreen style="display:block;width:100%;max-width:540px;height:auto;aspect-ratio:9/16;border:0;margin:auto"></iframe>
+
+────────────
+
+BBCode
+Paste this into a forum that supports BBCode. The link opens the game.
+
+[url=./]Play Lumen[/url]
+
+────────────
+
+Markdown
+Use this in a Markdown post or forum. The link opens the playable reel.
+
+[Play Lumen](./)
+
+────────────
+
+oEmbed
+The reel page links to this JSON descriptor for services that support oEmbed.
+
+./oembed.json
+
+────────────
+
+Social
+Share the reel page. On video-only platforms, upload the MP4 and add a link to play wherever links are allowed.
+
+Can you beat my score in Lumen?
+./

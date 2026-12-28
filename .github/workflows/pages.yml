@@ -1,0 +1,61 @@
+name: Deploy playable reels to GitHub Pages
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: "Publish dist/site. I understand that this may make the site public even if the repository is private."
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+concurrency:
+  group: playframe-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: inputs.confirm && github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+      - name: Test packages and hybrid MP4 playback
+        run: |
+          npm test
+          npm run test:hybrid
+      - name: Get the Pages URL
+        id: pages
+        uses: actions/configure-pages@v5
+      - name: Build the site for the configured domain
+        env:
+          BASE: ${{ steps.pages.outputs.base_url }}
+        run: npm run build:site -- "${BASE%/}/"
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist/site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy the site only
+        id: deployment
+        uses: actions/deploy-pages@v4

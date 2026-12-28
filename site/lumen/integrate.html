@@ -1,0 +1,61 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0c0b17"><title>Embed Lumen · PlayFrame</title><style>
+:root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:dark;background:#0c0b17;color:#f5f4ff;--green:#c4fc58;--border:#36334d}
+*{box-sizing:border-box}body{margin:0}a{color:inherit;text-underline-offset:4px}h1,h2,p{margin:0}p{line-height:1.55;color:#c1bbda}
+header,.row,.brand,.buttons{display:flex;align-items:center;gap:16px}header,.row{justify-content:space-between}header{margin:auto;max-width:1260px;padding:0 24px;height:66px}
+.brand{font-size:21px;letter-spacing:-1px;font-weight:750;gap:8px}.brand svg{color:var(--green)}
+button,.btn{border:1px solid var(--border);background:#211e32;border-radius:10px;font:600 14px system-ui;color:white;padding:10px 15px;cursor:pointer;text-decoration:none;white-space:nowrap}
+button:hover,.btn:hover{background:#403b53}.accent{color:#10131a;background:var(--green);border-color:var(--green)}.accent:hover{background:#dbff9b}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+#address{font-size:15px;color:white;background:#141222;padding:12px;border:1px solid var(--border);border-radius:10px;width:100%;min-width:0;margin-top:-9px}.card{min-width:0}.accent:disabled{opacity:.55}
+main.docs{display:grid;grid-template-columns:minmax(270px,390px) minmax(0,1fr);align-items:start;gap:clamp(24px,5vw,70px);max-width:1140px;margin:32px auto;padding:0 24px 50px}
+h1{font-size:clamp(30px,4vw,48px);line-height:1.08;letter-spacing:-1.8px;overflow-wrap:anywhere}h2{font-size:20px;letter-spacing:-.5px}
+small{color:var(--green);font-size:13px;text-transform:uppercase;letter-spacing:1.8px;font-weight:750}
+.buttons{gap:7px;flex-wrap:wrap}.buttons button[aria-pressed=true]{color:#10131a;background:var(--green);border-color:var(--green)}
+.card{display:grid;gap:18px;align-content:start}.hint{font-size:15px}.code{width:100%;height:183px;resize:vertical;background:#141222;line-height:1.55;font:14px/1.6 ui-monospace,monospace;border:1px solid var(--border);color:#efebff;padding:15px;border-radius:12px;overflow-wrap:anywhere}
+figure{margin:0 auto;width:100%;max-width:42vh;max-width:42dvh}.preview{display:block;width:100%;height:auto;border:0;aspect-ratio:9/16;background:#0c0b17 url(./poster.jpg) center/contain no-repeat}
+figcaption{display:flex;align-items:center;justify-content:space-between;font-size:14px;color:#c6bddf;padding:15px 0}
+hr{margin:0;border:none;border-top:1px solid var(--border)}#notice{font-size:14px;color:var(--green)}
+@media(max-width:780px){main.docs{grid-template-columns:1fr;margin-top:12px}figure{max-width:min(400px,42vh);max-width:min(400px,42dvh);order:2}header{padding:0 14px}.brand{font-size:18px}.brand svg{width:24px}.btn,button{padding:9px 12px}}
+@media(max-width:425px){main.docs{padding:0 15px 28px}header .btn{font-size:13px}}
+</style></head><body>
+<header><span class="brand"><svg viewBox="0 0 40 38" height="28" width="30" fill="none" aria-hidden="true"><path d="M5 4L29 19 5 34z" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/><path d="M18 4L36 15Q41 19 36 23L18 34" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="4"/></svg>PlayFrame</span><a class="btn" href="./">Back to game</a></header>
+<main class="docs">
+<figure><iframe class="preview" title="Preview of Lumen" src="./embed/" loading="lazy" width="540" height="960" allow="autoplay; fullscreen" allowfullscreen></iframe>
+<figcaption><span>12 s · 1.17 MiB</span><span>9:16</span></figcaption></figure>
+<section class="card"><small>PlayFrame Embed</small><h1>Share Lumen</h1>
+<p>Choose where to share your reel. Viewers can take control with a keyboard or touchscreen.</p>
+<p class="hint">These snippets use the current page URL. For social previews, rebuild with your final HTTPS address.</p>
+<label for="address">Game page URL</label>
+<input id="address" type="url" autocomplete="off" spellcheck="false" aria-label="Game page URL">
+<div class="buttons" role="group" aria-label="Format">
+<button type="button" aria-pressed="true">Link</button><button type="button" aria-pressed="false">HTML</button><button type="button" aria-pressed="false">WordPress</button><button type="button" aria-pressed="false">BBCode</button><button type="button" aria-pressed="false">Markdown</button><button type="button" aria-pressed="false">oEmbed</button><button type="button" aria-pressed="false">Social</button>
+</div><p id="hint">This link opens just the vertical reel in a browser. Share it on sites that block iframes.</p>
+<textarea id="code" class="code" readonly aria-label="Share snippet" spellcheck="false">./</textarea>
+<div class="row"><span role="status" id="notice"></span><button id="copy" class="accent">Copy link</button></div>
+<hr><p class="hint">Enter the URL where you host the game. Editing it updates these snippets only. To update social cards, rebuild and publish the site. Each platform decides whether to display the player.</p><div class="buttons"><a href="./snippets.txt" download>Download all examples</a><a class="btn" href="./video.mp4" download>Download MP4</a></div>
+</section></main>
+<script>
+const samples=[["Link","./","This link opens just the vertical reel in a browser. Share it on sites that block iframes."],["HTML","\u003ciframe src=\"./embed/\" title=\"Lumen · PlayFrame\" loading=\"lazy\" width=\"540\" height=\"960\" allow=\"autoplay; fullscreen\" allowfullscreen style=\"display:block;width:100%;max-width:540px;height:auto;aspect-ratio:9/16;border:0;margin:auto\">\u003c/iframe>","Paste the iframe into your website or blog. The reel fits the column and keeps its 9:16 aspect ratio."],["WordPress","\u003ciframe src=\"./embed/\" title=\"Lumen · PlayFrame\" loading=\"lazy\" width=\"540\" height=\"960\" allow=\"autoplay; fullscreen\" allowfullscreen style=\"display:block;width:100%;max-width:540px;height:auto;aspect-ratio:9/16;border:0;margin:auto\">\u003c/iframe>","Paste the iframe into a Custom HTML block. If your site removes it, use the Link option."],["BBCode","[url=./]Play Lumen[/url]","Paste this into a forum that supports BBCode. The link opens the game."],["Markdown","[Play Lumen](./)","Use this in a Markdown post or forum. The link opens the playable reel."],["oEmbed","./oembed.json","The reel page links to this JSON descriptor for services that support oEmbed."],["Social","Can you beat my score in Lumen?\n./","Share the reel page. On video-only platforms, upload the MP4 and add a link to play wherever links are allowed."]],relative=true;
+const tabs=[...document.querySelectorAll('.buttons button')],code=document.querySelector('#code'),copy=document.querySelector('#copy'),msg=document.querySelector('#notice');
+const originBox=document.querySelector('#address');
+const root=samples[0][1];
+let current=0;
+originBox.value=relative?new URL('./',location.href).href:root;
+originBox.oninput=()=>set(current);
+function set(i){
+ tabs.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+ current=i;const [,text,hint]=samples[i];document.querySelector('#hint').textContent=hint;
+ let url;
+ try{
+  const value=originBox.value.trim();
+  const u=new URL(value);
+  if((!['http:','https:'].includes(u.protocol))||u.username||u.password||u.hash||u.search||/[<>"'()&]/.test(value)||u.href.includes('[')||u.href.includes(']'))throw Error();
+  if(!u.pathname.endsWith('/'))u.pathname+='/';
+  url=u.href;copy.disabled=false
+ }catch{msg.textContent='Enter an HTTP or HTTPS URL without parameters.';code.value='';copy.disabled=true;return}
+ code.value=text.replaceAll(root,()=>url);
+ msg.textContent='';copy.textContent=i?'Copy code':'Copy link'
+}
+tabs.forEach((b,i)=>b.onclick=()=>set(i));set(0);
+copy.onclick=async()=>{try{await navigator.clipboard.writeText(code.value);msg.textContent='Copied!'}catch{code.focus();code.select();msg.textContent='Text selected. Press Ctrl+C or ⌘C.'}};
+</script></body></html>

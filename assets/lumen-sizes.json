@@ -1,0 +1,45 @@
+{
+  "mode": "shared",
+  "engineBytes": 9724834,
+  "runtimeId": "87c235f55d7bbee26fd5f10b64ede32097e3a19bb7dea674d296b7c2ed0f8924",
+  "liteBytes": 1200304,
+  "title": "Lumen",
+  "version": "4.8.stable.official.6b1d9928d",
+  "frames": 360,
+  "compact": true,
+  "sync": true,
+  "parts": [
+    {
+      "file": "game.js",
+      "raw": 282807,
+      "packed": 70368
+    },
+    {
+      "file": "game.wasm",
+      "raw": 32012415,
+      "packed": 9620207
+    },
+    {
+      "file": "game.pck",
+      "raw": 27140,
+      "packed": 25601
+    },
+    {
+      "file": "game.audio.worklet.js",
+      "raw": 7298,
+      "packed": 2195
+    },
+    {
+      "file": "game.audio.position.worklet.js",
+      "raw": 2968,
+      "packed": 1148
+    }
+  ],
+  "runtimeBefore": 32332628,
+  "runtimeAfter": 9719519,
+  "runtimeReductionPercent": "69.94",
+  "linearVideo": 992161,
+  "loop": 200684,
+  "packageBytes": 1226051,
+  "uncompressedEquivalentBytes": 33563994
+}

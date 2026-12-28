@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0c0b16">
+<title>PlayFrame · PVID 3</title>
+<style>/*CSS*/</style>
+</head>
+<body class="reel">
+<header>
+ <div class="brand"><svg viewBox="0 0 40 38" fill="none" aria-hidden="true"><path d="M5 4L29 19 5 34z" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/><path d="M18 4L36 15Q41 19 36 23L18 34" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="4"/></svg><span>PlayFrame</span></div>
+ <div class="file" id="catalog" aria-label="Games"></div>
+ <nav>
+  <button id="sound" aria-label="Unmute">Unmute</button>
+  <button id="open" title="Open a .pvid, .vid or hybrid .mp4 file" aria-label="Open a .pvid, .vid or hybrid .mp4 file"><i data-i="folder"></i><span>Open file</span></button>
+  <button id="save" title="Download video or game" aria-label="Download video or game"><i data-i="download"></i></button>
+  <input hidden type="file" accept=".pvid,.vid,.mp4" id="upload">
+ </nav>
+</header>
+<main>
+ <canvas id="scenery" aria-hidden="true"></canvas>
+ <section id="stage" aria-label="Game">
+  <div class="field">
+   <div id="screen" role="button" aria-label="Take control" tabindex="0">
+    <video muted playsinline loop preload="auto" disablepictureinpicture></video>
+    <canvas id="game" width="540" height="960" hidden></canvas>
+    <div id="message" hidden><strong></strong><span></span></div>
+   </div>
+  </div>
+ </section>
+ <div id="actions">
+  <span id="gdHint" hidden></span><div id="pad" hidden>
+   <button data-act="left" aria-label="Left"><i data-i="left"></i></button>
+   <button data-act="right" aria-label="Right"><i data-i="right"></i></button>
+   <button data-act="up" aria-label="Rotate"><i data-i="rotate"></i></button>
+   <button data-act="down" aria-label="Soft drop"><i data-i="down"></i></button>
+   <button data-act="action" aria-label="Hard drop"><i data-i="drop"></i></button>
+  </div>
+  <button id="take" disabled><i data-i="pad"></i>Take control</button>
+ </div>
+</main>
+<footer>
+ <input type="range" id="seek" min="0" max="599" value="0" step="1" aria-label="Video position">
+ <div class="bar">
+  <button id="pause" aria-label="Pause"><i data-i="pause"></i></button>
+  <button id="restart" title="Restart video" aria-label="Restart video"><i data-i="restart"></i></button>
+  <div id="clock"><span id="now">00:00</span> <span class="slash">/</span> <span id="duration">00:20</span></div>
+  <button id="back" hidden><i data-i="video"></i>Back to video</button>
+  <span id="badge" role="status">Video</span><div class="fill"></div>
+  <button id="export" hidden aria-label="Save replay" title="Save the last 20 seconds as JSON"><i data-i="save"></i><span>Save replay</span></button>
+  <a hidden id="integrate" title="Embed" aria-label="Embed"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7l-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg><span>Embed</span></a>
+  <button id="help" aria-label="Controls"><i data-i="keyboard"></i><span>Controls</span></button>
+  <button id="full" title="Fullscreen" aria-label="Fullscreen"><i data-i="full"></i></button>
+ </div>
+</footer>
+<dialog id="guide">
+ <div class="bar"><h2>Controls</h2><div class="fill"></div><button id="close" aria-label="Close"><i data-i="x"></i></button></div>
+ <p id="about"></p><div id="keys"></div>
+ <div class="short"><span>Pause or resume</span><kbd>P</kbd></div>
+ <div class="short"><span>Back to video</span><kbd>V</kbd></div>
+ <div class="short"><span>Mute or unmute</span><kbd>M</kbd></div>
+ <p>Tap the video to play from that point. Returning to the video ends your game.</p>
+</dialog>
+<dialog id="downloads">
+ <div class="bar"><h2>Download</h2><div class="fill"></div><button data-close aria-label="Close"><i data-i="x"></i></button></div>
+ <p id="packinfo"></p>
+ <button id="binary">Full game (.pvid)</button>
+ <button id="hybrid">Hybrid MP4 with game</button>
+ <button id="movie">Video only (.mp4)</button>
+</dialog>
+<dialog id="trust">
+ <h2>Run this local game?</h2>
+ <p>This file contains game code. Only run it if you trust its creator.</p>
+ <button id="grant">Trust and play</button><button data-close>Cancel</button>
+</dialog>
+<div id="toast" role="alert" hidden></div>
+<!--CARTRIDGES-->
+<script>/*JS*/</script>
+</body></html>

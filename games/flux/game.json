@@ -1,0 +1,1 @@
+{"api":"canvas-worker/1","title":"Flux","width":540,"height":960,"fps":30,"frames":600,"tap":"up","labels":["Left","Right","Rotate","Soft drop","Hard drop"],"help":"Clear lines to reach 3,000 points. Tap the board to rotate a piece. Select Save replay to export your moves as JSON for the Flux renderer."}

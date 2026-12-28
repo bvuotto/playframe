@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.pvid binary
+*.pfr binary
+*.bin binary
+*.mp4 binary
+*.jpg binary
+*.png binary
+*.mp3 binary
+*.woff binary
+*.ttf binary

@@ -1,0 +1,46 @@
+# Can you play a hybrid MP4 inside an X post?
+
+**In-feed gameplay remains unverified.** The X composer returned HTTP 403 in the test browser before the upload could begin. No file reached X, and no post went live. The tests below cover local files and the PlayFrame reader.
+
+A hybrid MP4 stores the game in a `uuid` box after the video. Playing the game takes two steps. The file has to retain that box, and the player has to read it and start the game. Video playback alone proves neither step.
+
+## Local results
+
+The Lumen sample contains 12 seconds of H.264 video and AAC audio at 540 × 960. FFmpeg decoded all 360 frames from each of the five files. The [machine-readable report](hybrid-test.json) records the exact file sizes, payload sizes, codecs and tool versions.
+
+| Input | PlayFrame detected the game | Media result |
+| --- | --- | --- |
+| Original `game.pvid` | Yes | Reference file |
+| Copy named `PlayFrame.vid` | Yes | Byte-for-byte copy |
+| Hybrid `PlayFrame_Hybrid.mp4` | Yes | Byte-for-byte copy |
+| `Remux.mp4` | No | Both stream hashes matched the original |
+| `Transcoded.mp4` | No | Re-encoded audio and video |
+
+The remux is the important case. FFmpeg copied both media streams without changing their contents, yet omitted the PlayFrame box when it wrote the new container. These measurements describe the FFmpeg commands in this repository. They tell us nothing about which transformations X applies to an upload.
+
+## Reproduce the test
+
+From the root of [bvuotto/playframe](https://github.com/bvuotto/playframe), run either command with Node.js 20 or later, FFmpeg and ffprobe on your PATH.
+
+```sh
+npm run test:hybrid
+node tools/test-hybrid.cjs site/lumen/embed/game.pvid local-trial
+```
+
+The npm command prints a report and removes its temporary files. The second command keeps the comparison files and `hybrid-test.json` in a new directory named `local-trial/`. Different encoder versions can produce different sizes.
+
+For a manual check, open the hybrid MP4 in PlayFrame 5 with the matching runtime registered. Take control and tap to make the jellyfish swim upward. Then open the remuxed MP4 as a negative control. An ordinary video player can show both recordings.
+
+## Verify an X integration
+
+[X’s video guide](https://help.x.com/en/using-x/x-videos) covers video attachments. A native upload and a link to a hosted player test different experiences. Record the X client, date and result for each.
+
+1. **Attachment.** In an authorized test post, try attaching the hybrid file. Check whether the composer accepts it. If an upload succeeds, record what controls the composer offers. Test the published post separately.
+2. **Hosted player.** Prepare a public HTTPS URL that visitors and preview services can open without signing in. The default build requests an image card. To prepare an experimental Player Card, use the command below with your actual Pages address and X handle. The command only generates files on disk.
+3. **Success criterion.** Count the game as playable inside X only if a tap or keystroke changes the game state within the published post. Opening a tab or an in-app browser is a link-out. Verify the result in each target client after obtaining authorization to publish.
+
+```sh
+npm run build:site -- https://bvuotto.github.io/playframe/ "@yourhandle"
+```
+
+The Pages address above is an example deployment target. Check that `dist/site/lumen/index.html` points to the HTTPS URL for `lumen/embed/` and declares a 540 × 960 player. The presence of those tags cannot establish whether X will show an interactive player. Include a direct link to the hosted reel so people can still play if their client displays an image or a link.
